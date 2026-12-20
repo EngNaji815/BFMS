@@ -77,18 +77,21 @@
         {{-- User --}}
         <div class="flex items-center gap-2 sm:gap-3">
 
-            <div class="hidden text-right md:block">
-
+            <a href="{{ route('profile.index') }}" class="hidden text-right md:block transition hover:opacity-80">
                 <p class="max-w-40 truncate text-sm font-medium text-slate-800">
-                    {{ auth()->user()->employee?->name ?? auth()->user()->email }}
+                    {{ match (auth()->user()->role) {
+                        'admin' => trim((auth()->user()->admin?->First_name ?? '') . ' ' . (auth()->user()->admin?->Last_name ?? '')) ?: auth()->user()->email,
+                        'manager' => trim((auth()->user()->manager?->First_name ?? '') . ' ' . (auth()->user()->manager?->Last_name ?? '')) ?: auth()->user()->email,
+                        'employee' => trim((auth()->user()->employee?->First_name ?? '') . ' ' . (auth()->user()->employee?->Last_name ?? '')) ?: auth()->user()->email,
+                        'customer' => trim((auth()->user()->customer?->First_name ?? '') . ' ' . (auth()->user()->customer?->Last_name ?? '')) ?: auth()->user()->email,
+                        default => auth()->user()->email,
+                    } }}
                 </p>
 
                 <p class="text-xs capitalize text-slate-500">
-                    {{ auth()->user()->role }}
+                    {{ auth()->user()->email }}
                 </p>
-
-            </div>
-
+            </a>
 
             <div
                 class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white"

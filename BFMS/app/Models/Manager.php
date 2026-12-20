@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Manager extends Model
 {
@@ -27,4 +28,9 @@ class Manager extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function projects(): HasMany
+{
+    return $this->hasMany(Project::class);
+}
 }

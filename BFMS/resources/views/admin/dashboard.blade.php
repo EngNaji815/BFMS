@@ -9,7 +9,7 @@
     <div class="mb-7">
 
         <h1 class="text-2xl font-bold text-slate-900">
-            Welcome back
+            Welcome back  {{$admin->First_name}} {{$admin->Last_name}}!
         </h1>
 
         <p class="mt-1 text-sm text-slate-500">
@@ -31,7 +31,7 @@
                     </p>
 
                     <h3 class="mt-2 text-3xl font-semibold text-slate-900">
-                        0
+                        {{ $EmployeesCount }}
                     </h3>
                 </div>
 
@@ -55,13 +55,11 @@
             </p>
 
             <h3 class="mt-2 text-3xl font-semibold text-slate-900">
-                0
+                {{ $ProjectsCount }}
             </h3>
 
         </div>
 
-
-        {{-- Customers --}}
         <div class="rounded-xl border border-slate-200 bg-white p-5">
 
             <p class="text-sm text-slate-500">
@@ -69,13 +67,11 @@
             </p>
 
             <h3 class="mt-2 text-3xl font-semibold text-slate-900">
-                0
+                  {{ $CustomersCount }}
             </h3>
 
         </div>
 
-
-        {{-- Tasks --}}
         <div class="rounded-xl border border-slate-200 bg-white p-5">
 
             <p class="text-sm text-slate-500">
@@ -109,13 +105,40 @@
 
             </div>
 
-            <div class="flex min-h-52 items-center justify-center rounded-lg border border-dashed border-slate-200">
+            @php
+                $statusStyles = [
+                    'Pending' => 'bg-amber-100 text-amber-700',
+                    'In Progress' => 'bg-blue-100 text-blue-700',
+                    'Completed' => 'bg-green-100 text-green-700',
+                    'On Hold' => 'bg-gray-100 text-gray-700',
+                ];
+            @endphp
 
-                <p class="text-sm text-slate-400">
-                    No projects available yet.
-                </p>
+            @forelse($projects as $project)
+                <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-4 last:border-0">
+                    <div class="min-w-0">
+                        <p class="truncate font-semibold text-slate-800">
+                            {{ $project->name }}
+                        </p>
+                        <p class="mt-1 text-xs text-slate-500">
+                            {{ $project->project_code }}
+                            @if($project->planned_start_date)
+                                · Starts {{ $project->planned_start_date->format('d M Y') }}
+                            @endif
+                        </p>
+                    </div>
 
-            </div>
+                    <span class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold {{ $statusStyles[$project->status] ?? 'bg-gray-100 text-gray-700' }}">
+                        {{ $project->status }}
+                    </span>
+                </div>
+            @empty
+                <div class="flex min-h-52 items-center justify-center rounded-lg border border-dashed border-slate-200">
+                    <p class="text-sm text-slate-400">
+                        No projects available yet.
+                    </p>
+                </div>
+            @endforelse
 
         </div>
 

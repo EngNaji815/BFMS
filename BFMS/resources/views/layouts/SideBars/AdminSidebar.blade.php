@@ -164,7 +164,7 @@
 
 
             <a
-                href="#"
+                href="{{route('projects.index')}}"
                 class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-400 transition hover:bg-slate-900 hover:text-white"
             >
 
@@ -188,7 +188,7 @@
 
 
             <a
-                href="#"
+                href="{{route('customers.index')}}"
                 class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-400 transition hover:bg-slate-900 hover:text-white"
             >
 
@@ -212,7 +212,7 @@
 
 
             <a
-                href="#"
+                 href="{{route('managers.index')}}"
                 class="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-400 transition hover:bg-slate-900 hover:text-white"
             >
 
